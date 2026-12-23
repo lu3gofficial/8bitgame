@@ -1,0 +1,28 @@
+// Prova da computer (1280x720) con tasti veri in tempo reale: ASD + barra spaziatrice, J, L, P.
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const URLB = process.env.URLB || 'http://localhost:8123/8bitgame';
+const F = process.argv[2] || '.', B = await chromium.launch(), errori = [];
+const p = await B.newPage({ viewport: { width: 1280, height: 720 } }); p.on('console', (m) => ['error', 'warning'].includes(m.type()) && errori.push(m.text())); p.on('pageerror', (e) => errori.push(e.message));
+await p.goto(URLB + '/index.html?debug=1'); await p.waitForTimeout(700);
+const k = p.keyboard, A = (ms) => p.waitForTimeout(ms), ok = (n, v, x = '') => { console.log((v ? 'ok   ' : 'NO   ') + n, x); if (!v) process.exitCode = 1; };
+const st = () => p.evaluate(() => { const g = gioco.mondo?.giocatore; return { scena: gioco.scena, x: g?.x, y: g?.y, terra: g?.terra, dir: g?.dir, h: g?.h, verso: g?.verso, granate: g?.granate, colpi: gioco.mondo?.colpi.length, scroll: scrollY }; });
+await p.screenshot({ path: F + '/d_titolo.png' });
+await k.press('ArrowDown'); await k.press('Enter'); await A(400); ok('comandi', (await st()).scena === 'comandi'); await p.screenshot({ path: F + '/d_comandi.png' }); await k.press('Enter'); await A(300);
+await k.press('Enter'); await A(400); ok('Gioca: reparti', (await st()).scena === 'reparti'); await p.screenshot({ path: F + '/d_reparti.png' });
+await k.press('Escape'); await A(200); ok('Esc torna indietro', (await st()).scena === 'titolo'); await k.press('Enter'); await A(300);
+for (let i = 0; i < 4; i++) await k.press('KeyD'); await A(100); await k.press('Enter'); await A(300); ok('D e Invio: personaggi', (await st()).scena === 'personaggi'); await k.press('KeyD'); await A(80); await k.press('Space'); await A(300);
+ok('spazio: livelli', (await st()).scena === 'livelli'); await k.press('KeyD'); await A(80); await k.press('Enter'); await A(200); ok('il livello 2 è chiuso finché non si finisce il primo', (await st()).scena === 'livelli'); await p.screenshot({ path: F + '/d_livelli.png' }); await k.press('KeyA'); await A(80);
+await k.press('Enter'); await A(800); await k.press('Enter'); await A(400); ok('in gioco', (await st()).scena === 'gioco');
+await p.evaluate(() => { const m = gioco.mondo; m.coda.length = 0; });
+let a = await st(); await k.down('KeyD'); await A(500); let b = await st(); ok('D corre a destra', b.x > a.x + 30);
+await k.down('Space'); await A(250); b = await st(); ok('D + spazio: salta in corsa', !b.terra && b.scroll === 0, 'y ' + b.y); await k.up('Space'); await k.up('KeyD'); await A(700);
+await k.down('KeyA'); await A(300); a = b; b = await st(); ok('A corre a sinistra', b.dir === -1); await k.up('KeyA'); await A(150);
+await k.down('KeyS'); await A(150); b = await st(); ok('S si abbassa', b.h < 30); await k.up('KeyS');
+await k.down('KeyW'); await k.down('KeyJ'); await A(150); b = await st(); ok('W + J spara in alto', b.verso === 'su' && b.colpi > 0); await k.up('KeyW'); await k.down('KeyD'); await k.down('KeyS'); await A(200); await k.up('KeyS'); await k.down('KeyW'); await A(200); b = await st(); ok('W + D + J: diagonale', b.verso === 'diagsu' && b.colpi > 0); for (const t of ['KeyW', 'KeyD', 'KeyJ']) await k.up(t);
+await k.down('Space'); await A(80); await k.down('KeyS'); await A(60); b = await st(); ok('in aria + S: mira in basso', b.verso === 'giu'); await k.up('Space'); await k.up('KeyS'); await A(600);
+a = await st(); await k.press('KeyL'); await A(150); b = await st(); ok('L: granata', b.granate === a.granate - 1);
+await k.press('KeyP'); await A(150); ok('P: pausa', (await st()).scena === 'pausa'); await p.screenshot({ path: F + '/d_pausa.png' }); await k.press('Escape'); await A(150); ok('Esc: riprende', (await st()).scena === 'gioco');
+await p.evaluate(() => { const g = gioco.mondo.giocatore; g.vite = 1; g.invulnerabile = 0; g.colpisci(gioco.mondo); }); await A(2600); ok('a zero vite: fine partita', (await st()).scena === 'fine'); await p.screenshot({ path: F + '/d_fine.png' });
+await p.evaluate(() => { gioco.gioca(); const m = gioco.mondo; m.finito = true; m.esito = 'vittoria'; }); await A(200);
+const salvato = await p.evaluate(() => { try { return JSON.parse(Object.values(localStorage)[0]); } catch { return null; } }); ok('il personaggio scelto resta salvato', salvato?.chi === (await p.evaluate(() => gioco.mondo?.chi)), JSON.stringify(salvato));
+console.log('errori console:', errori.length, errori.slice(0, 5)); if (errori.length) process.exitCode = 1; await B.close();

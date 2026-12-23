@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Operazione Venerdì</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Operazione Venerdì: il run and gun in pixel art ambientato nella web agency LU3G. Salva il weekend dal deploy del venerdì.">
+<meta name="theme-color" content="#120a1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231f1330'/%3E%3Crect x='3' y='4' width='8' height='9' fill='%23f7f3ea'/%3E%3Crect x='3' y='8' width='8' height='2' fill='%23e8393b'/%3E%3Crect x='11' y='6' width='2' height='5' fill='%23f7f3ea'/%3E%3Crect x='5' y='1' width='1' height='2' fill='%23c9b6d8'/%3E%3Crect x='8' y='1' width='1' height='2' fill='%23c9b6d8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<div id="area">
+  <canvas id="schermo" width="480" height="270" role="img" aria-label="Operazione Venerdì, gioco d'azione a scorrimento laterale"></canvas>
+  <p id="attesa">Accendo i server…</p>
+
+  <div id="comandi" aria-hidden="true">
+    <div id="pad">
+      <svg viewBox="0 0 120 120">
+        <path class="croce" d="M42 6h36a6 6 0 0 1 6 6v24h24a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H84v24a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V84H12a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6h24V12a6 6 0 0 1 6-6z"/>
+        <path class="freccia f-su" d="M60 14l11 15H49z"/><path class="freccia f-giu" d="M60 106L49 91h22z"/>
+        <path class="freccia f-sx" d="M14 60l15-11v22z"/><path class="freccia f-dx" d="M106 60L91 71V49z"/>
+      </svg>
+    </div>
+    <div id="tasto-b" class="tondo">B</div>
+    <div id="tasto-a" class="tondo">A</div>
+  </div>
+
+  <div id="piccoli">
+    <button id="muto" type="button" aria-label="Audio sì o no" aria-pressed="false">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" stroke="none"/><path class="si" d="M16 9c1.6 1.6 1.6 4.400 0 6M18.500 6.500c3 3 3 8 0 11" fill="none"/><path class="no" d="M16 9l5 6M21 9l-5 6" fill="none"/></svg>
+    </button>
+    <button id="pausa" type="button" aria-label="Pausa">
+      <svg viewBox="0 0 24 24" stroke="none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+
+  <div id="ruota" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffcf3a" stroke-width="1.6"><rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M10.500 18.500h3"/></svg>
+    <p>Ruota il telefono</p>
+  </div>
+</div>
+<script>
+if (location.protocol === 'file:') document.getElementById('attesa').textContent = 'Il gioco va aperto da un sito o da un piccolo server locale: vedi README.md';
+</script>
+<noscript>Per giocare serve JavaScript attivo.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

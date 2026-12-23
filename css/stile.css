@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%; overflow: hidden; background: #120a1c; color: #fff6dc;
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  touch-action: none; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body { position: fixed; inset: 0; }
+#area { position: absolute; inset: 0; display: grid; place-items: center; touch-action: none; }
+#schermo { display: block; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; background: #1f1330; }
+#attesa { position: absolute; font-size: 16px; }
+
+/* ---- Pulsanti piccoli in alto ---- */
+#piccoli { position: absolute; top: max(4px, env(safe-area-inset-top)); right: max(6px, env(safe-area-inset-right)); display: none; gap: 6px; }
+.in-gioco #piccoli { display: flex; }
+#piccoli button { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; opacity: .8; }
+#piccoli button:hover { opacity: 1; }
+#piccoli button:focus-visible { outline: 2px solid #ffcf3a; }
+#piccoli svg { width: 34px; height: 34px; border-radius: 8px; background: rgba(23, 17, 31, .62); border: 2px solid rgba(255, 246, 220, .7); padding: 5px; fill: #fff6dc; stroke: #fff6dc; }
+#muto .no { display: none; } #muto.spento .no { display: inline; } #muto.spento .si { display: none; }
+
+/* ---- Comandi touch ---- */
+#comandi { position: absolute; inset: 0; display: none; pointer-events: none; }
+.touch.in-gioco #comandi { display: block; }
+#pad { --l: clamp(148px, 43vh, 184px); position: absolute; width: var(--l); height: var(--l); left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); opacity: .6; }
+#pad svg { width: 100%; height: 100%; display: block; }
+#pad .croce { fill: #2a1738; stroke: #fff6dc; stroke-width: 2.5; stroke-linejoin: round; }
+#pad .freccia { fill: #fff6dc; }
+#pad.su .f-su, #pad.giu .f-giu, #pad.sx .f-sx, #pad.dx .f-dx { fill: #ffcf3a; transform: scale(1.35); }
+#pad .freccia { transform-box: fill-box; transform-origin: center; }
+.tondo { --d: clamp(68px, 20vh, 82px); position: absolute; width: var(--d); height: var(--d); border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #fff; opacity: .62; border: 3px solid #fff6dc; }
+#tasto-a { background: #d8344a; right: max(12px, env(safe-area-inset-right)); bottom: calc(max(10px, env(safe-area-inset-bottom)) + clamp(40px, 13vh, 58px)); }
+#tasto-b { background: #2f7fd0; right: calc(max(12px, env(safe-area-inset-right)) + clamp(76px, 22.5vh, 92px)); bottom: max(10px, env(safe-area-inset-bottom)); }
+.tondo.attivo { opacity: .95; transform: scale(.93); box-shadow: 0 0 0 4px #ffcf3a; }
+
+/* ---- Telefono in verticale ---- */
+#ruota { position: absolute; inset: 0; display: none; place-content: center; justify-items: center; gap: 22px; text-align: center; background: #1f1330; font-size: 22px; font-weight: 700; padding: 24px; }
+.verticale #ruota { display: grid; }
+#ruota svg { width: 96px; height: 96px; animation: gira 2.4s ease-in-out infinite; }
+@keyframes gira { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { #ruota svg { animation: none; transform: rotate(-90deg); } }
