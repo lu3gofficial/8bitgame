@@ -23,9 +23,10 @@ Servono solo `index.html`, `css/` e `js/` (la cartella `prove/` contiene i test 
 
 **Con Plesk e Git** (si aggiorna da GitHub):
 
-1. In Plesk apri il dominio di testing, poi **Git** > **Aggiungi repository**.
+1. In Plesk apri il dominio su cui vuoi il gioco, poi **Git** > **Aggiungi repository**.
 2. Scegli il repository remoto e incolla `https://github.com/lu3gofficial/8bitgame.git`.
-3. Come cartella di destinazione indica una sottocartella del sito, per esempio `httpdocs/8bitgame`. Non la radice, se lì c'è già un sito.
+3. Scegli il ramo `main` e come cartella di destinazione `httpdocs/game` (o la sottocartella `game` della cartella principale del sito): il gioco risponde su `/game/`.
+   Non usare la radice, se lì c'è già un sito.
 4. Scegli la pubblicazione automatica, oppure premi **Pull** e **Deploy** a ogni aggiornamento.
 
 **A mano**: carica `index.html`, `css/` e `js/` in una cartella del sito con il File Manager.
